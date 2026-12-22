@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3D3B">
+<title>جيولوجيا عامة</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="backBtn" class="icon-btn" aria-label="رجوع" hidden>
+      <svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="topbar-titles">
+      <h1 id="topbar-title">جيولوجيا عامة</h1>
+      <p id="topbar-sub">الفصل الأول · علم المعادن</p>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="وضع الليل" title="وضع الليل">
+      <svg id="theme-sun" viewBox="0 0 24 24" width="24" height="24" hidden><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg id="theme-moon" viewBox="0 0 24 24" width="24" height="24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <main id="main">
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <div class="hero-label">تقدّمك في المادة</div>
+        <div class="hero-row">
+          <div class="hero-num" dir="ltr"><span id="hero-done">0</span><span class="hero-of">/7</span></div>
+          <div class="hero-cap">محاضرات خلصتها</div>
+        </div>
+        <div class="hero-bar"><i id="hero-bar-fill"></i></div>
+        <div class="hero-note" id="hero-note">ابدأ من المحاضرة الأولى، كل محاضرة بتفتح لوحدها.</div>
+      </div>
+      <h2 class="sec-title">المحاضرات</h2>
+      <div id="lecture-list"></div>
+    </section>
+
+    <section id="screen-lecture" class="screen">
+      <div class="tabs" id="tabs"></div>
+      <div id="lecture-body"></div>
+    </section>
+
+    <section id="screen-exams" class="screen">
+      <h2 class="sec-title" id="exams-title">الامتحانات الشاملة</h2>
+      <div id="exam-list"></div>
+    </section>
+
+    <section id="screen-exam" class="screen">
+      <div id="exam-body"></div>
+    </section>
+
+    <section id="screen-mnemonics" class="screen">
+      <h2 class="sec-title">صفحة الحفظ</h2>
+      <p class="mn-intro">القوايم اللي بتتنسي، كل واحدة بجملة حفظ عربي. اقرا الجملة الأول، وبعدها افتح القايمة وقولها من دماغك.</p>
+      <div id="mn-body"></div>
+    </section>
+
+    <section id="screen-progress" class="screen">
+      <h2 class="sec-title" id="progress-title">تقدّمي</h2>
+      <div id="progress-body"></div>
+    </section>
+  </main>
+
+  <nav id="bottomnav">
+    <button class="nav-btn active" data-nav="home">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span>المحاضرات</span>
+    </button>
+    <button class="nav-btn" data-nav="exams">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 3.8V8h4.2M8.5 12.5h7M8.5 16h4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>امتحانات</span>
+    </button>
+    <button class="nav-btn" data-nav="mn">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 5.5C10 4.3 7.7 3.8 5 4v14c2.7-.2 5 .3 7 1.5 2-1.2 4.3-1.7 7-1.5V4c-2.7-.2-5 .3-7 1.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 5.5V19" stroke="currentColor" stroke-width="2"/></svg>
+      <span>الحفظ</span>
+    </button>
+    <button class="nav-btn" data-nav="progress">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 20V10M12 20V4M19 20v-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>تقدّمي</span>
+    </button>
+  </nav>
+</div>
+
+<div id="actionbar" class="actionbar hidden"></div>
+<div id="zoom" hidden><img id="zoom-img" alt=""><button id="zoom-close">إغلاق</button></div>
+<script src="lectures.js"></script>
+<script src="exams.js"></script>
+<script src="mnemonics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
